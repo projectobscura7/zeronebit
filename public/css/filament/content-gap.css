@@ -1,0 +1,13 @@
+.gap-card{background:linear-gradient(145deg,rgba(22,24,40,0.9),rgba(30,32,55,0.9));border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:20px;margin-bottom:16px;transition:all .2s}
+.gap-card:hover{border-color:rgba(255,255,255,0.1)}
+.gap-input{width:100%;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:.82rem;outline:none}
+.gap-input:focus{border-color:rgba(0,255,157,0.4)}
+.gap-btn{padding:10px 24px;border-radius:10px;font-size:.85rem;font-weight:700;border:none;cursor:pointer;transition:all .2s}
+.gap-btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+.gap-btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px rgba(102,126,234,0.35)}
+.gap-btn-go{background:linear-gradient(135deg,#00ff9d,#00cc7a);color:#0a1929}
+.gap-btn-go:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,255,157,0.25)}
+.gap-tag{display:inline-flex;padding:3px 10px;border-radius:6px;font-size:.68rem;font-weight:600}
+.gap-tag-type{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.06)}
+.gap-tag-high{background:rgba(16,185,129,0.08);color:#10b981;border:1px solid rgba(16,185,129,0.15)}
+.gap-tag-med{background:rgba(245,158,11,0.08);color:#f59e0b;border:1px solid rgba(245,158,11,0.15)}

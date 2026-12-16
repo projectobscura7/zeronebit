@@ -1,0 +1,26 @@
+/* Automation page — dark theme cards & inputs */
+.auto-card{background:linear-gradient(145deg,rgba(22,24,40,0.9),rgba(30,32,55,0.9));border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:20px;transition:all .3s}
+.auto-card:hover{border-color:rgba(0,255,157,0.12)}
+.auto-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600}
+.auto-pill-on{background:rgba(0,255,157,0.1);color:#00ff9d;border:1px solid rgba(0,255,157,0.2)}
+.auto-pill-off{background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.06)}
+.auto-btn{padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;border:none;cursor:pointer;transition:all .2s}
+.auto-btn-primary{background:linear-gradient(135deg,#00ff9d,#00cc7a);color:#0a1929}
+.auto-btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,255,157,0.25)}
+.auto-btn-ghost{background:rgba(255,255,255,0.04);color:#fff;border:1px solid rgba(255,255,255,0.1)}
+.auto-btn-ghost:hover{background:rgba(255,255,255,0.08)}
+.auto-toggle{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;color:rgba(255,255,255,0.7);font-size:.85rem}
+.auto-toggle input[type=checkbox]{width:18px;height:18px;accent-color:#00ff9d}
+.lab-tab{padding:8px 20px;border-radius:10px;font-size:.82rem;font-weight:600;border:1px solid transparent;cursor:pointer;color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.02);transition:all .2s}
+.lab-tab:hover{color:#fff;background:rgba(255,255,255,0.05)}
+.lab-tab.active{color:#00ff9d;background:rgba(0,255,157,0.08);border-color:rgba(0,255,157,0.2)}
+/* Inputs & selects — same dark theme as content-generator */
+.auto-input{width:100%;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:.82rem;outline:none;transition:border-color .2s}
+.auto-input:focus{border-color:rgba(0,255,157,0.4);box-shadow:0 0 0 3px rgba(0,255,157,0.05)}
+.auto-input::placeholder{color:rgba(255,255,255,0.2)}
+.auto-input[type=time]{color-scheme:dark}
+.auto-select{width:100%;padding:9px 28px 9px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:.82rem;outline:none;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,0.3)'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.auto-select:focus{border-color:rgba(0,255,157,0.4)}
+.auto-select option{background:#1a1b2e;color:#fff}
+.auto-select[multiple]{min-height:60px;font-size:.78rem;background-image:none;padding:9px 10px}
+.auto-select[multiple] option{padding:4px 8px}

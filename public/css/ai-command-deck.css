@@ -1,0 +1,748 @@
+/* ==========================================================================
+   ZeroOneBit — AI 2.0 Interactive Slash-Command Deck (Single Post Pages)
+   Palette: Deep Navy (#060d15 / #091420 / #0b1725) + Neon Accents (#00ff9d)
+   ========================================================================== */
+
+.zn-ai-deck {
+    margin: 0 0 28px 0;
+    background: linear-gradient(180deg, rgba(9, 20, 32, 0.97) 0%, rgba(6, 13, 21, 0.99) 100%);
+    border: 1px solid rgba(0, 255, 157, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    position: relative;
+    /* Never let the deck push its parent grid column wider than the layout */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.zn-ai-deck *,
+.zn-ai-deck *::before,
+.zn-ai-deck *::after {
+    box-sizing: border-box;
+}
+
+.zn-ai-deck::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 12% 0%, rgba(0, 255, 157, 0.08), transparent 45%),
+                radial-gradient(circle at 88% 0%, rgba(56, 189, 248, 0.07), transparent 45%);
+    pointer-events: none;
+}
+
+/* Layout guard — the deck must never widen the article grid column.
+   Lens / accessory templates use grid tracks whose automatic minimum would
+   otherwise grow to the deck's min-content width. */
+.lens-content-grid > .lens-content-main-col,
+.acc-content-grid > .acc-content-main,
+.camera-main-content .content-grid > .content-main {
+    min-width: 0;
+}
+
+/* Header & Live Slash Prompt Bar */
+.zn-ai-deck__top {
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.zn-ai-deck__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.zn-ai-deck__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.zn-ai-deck__pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #00ff9d;
+    box-shadow: 0 0 12px #00ff9d;
+    animation: znPulse 2.2s infinite ease-in-out;
+}
+
+@keyframes znPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.55; }
+}
+
+.zn-ai-deck__kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #00ff9d;
+}
+
+.zn-ai-deck__subtitle {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.52);
+}
+
+/* Section switcher — wraps on narrow screens instead of clipping */
+.zn-ai-deck__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 0;
+}
+
+.zn-ai-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(13, 26, 42, 0.72);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 100%;
+    transition: all 0.2s ease;
+}
+
+.zn-ai-tab:hover {
+    border-color: rgba(0, 255, 157, 0.35);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.zn-ai-tab.is-active {
+    background: rgba(0, 255, 157, 0.13);
+    border-color: var(--tab-accent, #00ff9d);
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(0, 255, 157, 0.14);
+}
+
+.zn-ai-tab__icon {
+    color: var(--tab-accent, #00ff9d);
+    font-size: 0.86rem;
+    line-height: 1;
+}
+
+.zn-ai-tab__label {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.76rem;
+    white-space: nowrap;
+}
+
+/* Panel Body */
+.zn-ai-deck__body {
+    padding: 22px;
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.zn-ai-panel {
+    display: none;
+    animation: znFadeIn 0.22s ease;
+    min-width: 0;
+}
+
+.zn-ai-panel.is-active {
+    display: block;
+}
+
+@keyframes znFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.zn-ai-panel__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.zn-ai-panel__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 14px;
+    margin-bottom: 6px;
+    line-height: 1.35;
+    flex-wrap: wrap;
+}
+
+.zn-ai-panel__title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.zn-ai-panel__lead {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin: 0 0 18px 0;
+    padding: 14px 16px;
+    background: rgba(13, 26, 42, 0.65);
+    border-left: 3px solid #00ff9d;
+    border-radius: 0 10px 10px 0;
+}
+
+/* 1. /overview Scorecard & Buy/Skip */
+.zn-scorecard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.zn-score-item {
+    background: rgba(11, 23, 37, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.zn-score-item__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.zn-score-item__label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.zn-score-item__val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #00ff9d;
+}
+
+.zn-score-item__bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.zn-score-item__fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff9d, #38bdf8);
+    border-radius: 999px;
+}
+
+.zn-score-item__note {
+    font-size: 0.73rem;
+    color: rgba(255, 255, 255, 0.54);
+    margin: 0;
+}
+
+.zn-buy-skip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.zn-verdict-box {
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: rgba(9, 18, 30, 0.9);
+}
+
+.zn-verdict-box--buy {
+    border: 1px solid rgba(0, 255, 157, 0.25);
+}
+
+.zn-verdict-box--skip {
+    border: 1px solid rgba(251, 113, 133, 0.25);
+}
+
+.zn-verdict-box h4 {
+    margin: 0 0 10px 0;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.zn-verdict-box--buy h4 { color: #00ff9d; }
+.zn-verdict-box--skip h4 { color: #fb7185; }
+
+.zn-verdict-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.zn-verdict-list li {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.45;
+    display: flex;
+    gap: 8px;
+}
+
+/* 2. /explore Architecture Layers */
+.zn-xray-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.zn-xray-card {
+    background: rgba(11, 23, 37, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.zn-xray-card__layer {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #38bdf8;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.zn-xray-card__spec {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 6px;
+}
+
+.zn-xray-card__detail {
+    font-size: 0.79rem;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.zn-signal-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    background: rgba(6, 13, 21, 0.85);
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px dashed rgba(56, 189, 248, 0.28);
+}
+
+.zn-signal-step {
+    font-size: 0.74rem;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.08);
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* 3. /BTS Field Test & Settings Recipes */
+.zn-bts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.zn-bts-card {
+    background: rgba(11, 23, 37, 0.9);
+    border: 1px solid rgba(245, 158, 11, 0.22);
+    border-radius: 12px;
+    padding: 15px 16px;
+}
+
+.zn-bts-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.zn-bts-card__title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #fde68a;
+    margin: 0;
+}
+
+.zn-bts-card__env {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.zn-bts-card__setup {
+    font-size: 0.81rem;
+    color: rgba(255, 255, 255, 0.76);
+    margin: 0 0 10px 0;
+}
+
+.zn-recipe-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.zn-recipe-pill {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.73rem;
+    color: #fef3c7;
+}
+
+.zn-recipe-pill strong {
+    color: #f59e0b;
+    margin-right: 4px;
+}
+
+.zn-bts-card__tip {
+    font-size: 0.77rem;
+    color: #6ee7b7;
+    margin: 0;
+}
+
+/* 4. /coverstory Editorial & Lineage */
+.zn-cover-quote {
+    font-size: 1.04rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #e9d5ff;
+    background: rgba(192, 132, 252, 0.1);
+    border-left: 3px solid #c084fc;
+    padding: 14px 18px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 14px;
+}
+
+.zn-cover-narrative {
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    white-space: pre-line;
+    margin-bottom: 16px;
+}
+
+.zn-lineage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.zn-lineage-step {
+    background: rgba(11, 23, 37, 0.88);
+    border: 1px solid rgba(192, 132, 252, 0.22);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.zn-lineage-step__era {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #c084fc;
+    margin-bottom: 4px;
+}
+
+.zn-lineage-step__text {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.74);
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* 5. /impossibleangle Stress Lab */
+.zn-stress-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.zn-stress-card {
+    background: rgba(11, 23, 37, 0.9);
+    border: 1px solid rgba(251, 113, 133, 0.24);
+    border-radius: 12px;
+    padding: 13px;
+}
+
+.zn-stress-card__limit {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+    color: #fb7185;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.zn-stress-card__title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #fff1f2;
+    margin: 0 0 6px 0;
+}
+
+.zn-stress-card__verdict {
+    font-size: 0.77rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin: 0;
+    line-height: 1.45;
+}
+
+.zn-prompt-box {
+    background: rgba(4, 10, 18, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.zn-prompt-box code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.74rem;
+    color: #a7f3d0;
+    word-break: break-word;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.zn-copy-btn {
+    background: rgba(0, 255, 157, 0.14);
+    border: 1px solid rgba(0, 255, 157, 0.35);
+    color: #00ff9d;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* 6. /rigbuilder Knolling Kit */
+.zn-kit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.zn-kit-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: rgba(11, 23, 37, 0.9);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    border-radius: 12px;
+    padding: 14px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.zn-kit-card:hover {
+    border-color: #34d399;
+    transform: translateY(-2px);
+}
+
+.zn-kit-card__slot {
+    font-size: 0.69rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #34d399;
+    margin-bottom: 4px;
+}
+
+.zn-kit-card__name {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 6px;
+}
+
+.zn-kit-card__why {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.68);
+    margin: 0 0 10px 0;
+    line-height: 1.45;
+}
+
+.zn-kit-card__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #facc15;
+    font-weight: 700;
+}
+
+/* 7. /versus Rivals */
+.zn-rivals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.zn-rival-card {
+    background: rgba(11, 23, 37, 0.9);
+    border: 1px solid rgba(96, 165, 250, 0.24);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.zn-rival-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.zn-rival-card__name {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #f8fafc;
+    text-decoration: none;
+}
+
+.zn-rival-card__meta {
+    font-size: 0.76rem;
+    color: #facc15;
+    font-weight: 700;
+}
+
+.zn-rival-vs-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    font-size: 0.78rem;
+}
+
+.zn-rival-col {
+    background: rgba(6, 13, 21, 0.7);
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* 8. /faq & Used Check */
+.zn-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.zn-faq-item {
+    background: rgba(11, 23, 37, 0.9);
+    border: 1px solid rgba(250, 204, 21, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.zn-faq-item__q {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #fef08a;
+    margin: 0 0 6px 0;
+}
+
+.zn-faq-item__a {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.76);
+    margin: 0;
+    line-height: 1.55;
+}
+
+.zn-used-box {
+    background: rgba(250, 204, 21, 0.07);
+    border: 1px solid rgba(250, 204, 21, 0.28);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.zn-used-box h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.84rem;
+    color: #facc15;
+}
+
+/* ── Responsive: every panel stays inside the article column ─────────────── */
+@media (max-width: 1100px) {
+    .zn-ai-deck__body { padding: 18px; }
+    .zn-stress-grid,
+    .zn-lineage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+    .zn-ai-deck__top { padding: 16px 16px 12px; }
+    .zn-ai-deck__bar { align-items: flex-start; }
+    .zn-ai-deck__tabs { gap: 6px; }
+    .zn-ai-tab { padding: 6px 10px; }
+    .zn-ai-tab__label { font-size: 0.72rem; }
+    .zn-ai-panel__title { font-size: 1.06rem; }
+    .zn-signal-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+    .zn-ai-deck { border-radius: 14px; margin-bottom: 20px; }
+    .zn-ai-deck__body { padding: 16px; }
+    .zn-ai-tab { flex: 1 1 calc(50% - 6px); justify-content: center; }
+    .zn-scorecard-grid,
+    .zn-buy-skip-grid,
+    .zn-xray-grid,
+    .zn-signal-flow,
+    .zn-lineage-grid,
+    .zn-stress-grid,
+    .zn-kit-grid,
+    .zn-rival-vs-cols {
+        grid-template-columns: 1fr;
+    }
+}

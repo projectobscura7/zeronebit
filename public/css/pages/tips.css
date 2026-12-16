@@ -1,0 +1,17 @@
+.tips-hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(180deg,rgba(0,255,157,0.04),transparent)}
+.tips-hero h1{font-size:2rem;font-weight:800;color:#fff;margin:0 0 8px}
+.tips-hero p{color:rgba(255,255,255,0.4);font-size:.88rem}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:1100px;margin:0 auto;padding:20px 24px 60px}
+.tips-card{background:linear-gradient(145deg,rgba(22,24,40,0.9),rgba(30,32,55,0.9));border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;transition:all .2s}
+.tips-card:hover{border-color:rgba(255,255,255,0.1)}
+.tips-card h3{color:#fff;font-size:.95rem;font-weight:700;margin:0 0 10px}
+.tips-card p,.tips-card li{color:rgba(255,255,255,0.55);font-size:.82rem;line-height:1.65}
+.tips-card ul{padding-left:16px;margin:8px 0 0;list-style:disc}
+.tips-card ul li{margin-bottom:4px}
+.tips-cta{text-align:center;padding:40px 20px;background:linear-gradient(180deg,transparent,rgba(102,126,234,0.05),transparent)}
+.tips-cta p{color:rgba(255,255,255,0.5);font-size:.88rem;margin-bottom:16px}
+.tips-cta-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tips-cta-links a{padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.82rem}
+.tips-btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+.tips-btn-ghost{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.1)}
+.tips-footer{max-width:800px;margin:0 auto;padding:0 24px 40px;color:rgba(255,255,255,0.5);font-size:.85rem;line-height:1.7}

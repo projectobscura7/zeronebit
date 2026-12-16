@@ -1,0 +1,47 @@
+.search-overlay{
+    position:fixed;inset:0;z-index:9999;
+    background:rgba(6,13,21,0.96);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    display:flex;flex-direction:column;
+    font-family:'Figtree',ui-sans-serif,system-ui,-apple-system,sans-serif;
+}
+.search-modal{height:100%;display:flex;flex-direction:column}
+.search-modal-header{display:flex;align-items:center;gap:16px;padding:20px 28px;border-bottom:1px solid rgba(255,255,255,0.06);max-width:800px;margin:0 auto;width:100%;box-sizing:border-box}
+.search-input-wrapper{flex:1;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px 20px;transition:border-color .2s}
+.search-input-wrapper:focus-within{border-color:rgba(0,255,157,0.35);box-shadow:0 0 0 3px rgba(0,255,157,0.05)}
+.search-input-wrapper svg{color:rgba(255,255,255,0.25);flex-shrink:0}
+.search-modal-input{flex:1;background:transparent;border:none;color:#fff;font-size:1.15rem;outline:none;font-family:inherit}
+.search-modal-input::placeholder{color:rgba(255,255,255,0.2)}
+.search-modal-close{background:none;border:none;color:rgba(255,255,255,0.35);cursor:pointer;padding:10px;border-radius:10px;transition:all .2s}
+.search-modal-close:hover{color:#fff;background:rgba(255,255,255,0.06)}
+.search-modal-body{flex:1;overflow-y:auto;padding:28px;max-width:1500px;margin:0 auto;width:100%;box-sizing:border-box}
+.search-modal-hint{text-align:center;color:rgba(168,184,201,0.55);padding:4rem 0;font-size:1.05rem}
+.search-results-summary{color:rgba(168,184,201,0.72);font-size:.85rem;margin-bottom:20px}
+.search-results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.camera-archive-card{background:linear-gradient(145deg,rgba(14,27,45,0.95),rgba(7,15,26,0.96));border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;transition:all .25s}
+.camera-archive-card:hover{border-color:rgba(0,255,157,0.22);transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,0.45)}
+.card-image{position:relative;aspect-ratio:16/10;background:rgba(0,0,0,0.3);overflow:hidden}
+.card-image img,.card-thumbnail{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.camera-archive-card:hover .card-image img{transform:scale(1.05)}
+.card-placeholder{display:flex;align-items:center;justify-content:center;height:100%;color:rgba(255,255,255,0.1);font-size:2.5rem}
+.card-brand-badge{position:absolute;top:10px;left:10px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:4px 12px;border-radius:20px;background:rgba(0,0,0,0.8);color:#00ff9d;backdrop-filter:blur(8px)}
+.card-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);opacity:0;transition:opacity .25s}
+.camera-archive-card:hover .card-overlay{opacity:1}
+.card-view-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,#00ff9d,#00cc7a);color:#0a1929;font-weight:700;border-radius:12px;text-decoration:none;font-size:.85rem;transition:transform .2s}
+.card-view-btn:hover{transform:scale(1.05)}
+.card-content{padding:16px}
+.card-categories{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.card-category-badge{font-size:.62rem;font-weight:600;padding:3px 10px;border-radius:10px;background:rgba(0,255,157,0.07);color:rgba(0,255,157,0.8);border:1px solid rgba(0,255,157,0.12);line-height:1.4}
+.card-title{font-size:.92rem;font-weight:700;margin-bottom:8px;line-height:1.35}
+.card-title a{color:#fff;text-decoration:none}
+.card-title a:hover{color:#00ff9d}
+.card-rating{display:flex;align-items:center;gap:8px;margin-top:4px}
+.rating-stars{display:flex;gap:1px}
+.rating-stars .star{font-size:.78rem}
+.rating-stars .filled{color:#ffc832}
+.rating-stars .empty{color:rgba(255,255,255,0.12)}
+.rating-value{font-size:.75rem;color:rgba(255,255,255,0.35);font-weight:500}
+.search-view-all{display:block;text-align:center;padding:18px;margin-top:20px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;color:#00ff9d;text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}
+.search-view-all:hover{background:rgba(0,255,157,0.05);border-color:rgba(0,255,157,0.18)}
+.search-empty{text-align:center;padding:4rem 0;color:rgba(255,255,255,0.25)}
+.search-empty-icon{font-size:3rem;display:block;margin-bottom:1rem;opacity:.4}

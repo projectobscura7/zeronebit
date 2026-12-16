@@ -1,0 +1,32 @@
+/* Distribution Hub — dark theme */
+.dh-card{background:linear-gradient(145deg,rgba(22,24,40,0.9),rgba(30,32,55,0.9));border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:20px;margin-bottom:20px}
+.dh-input{width:100%;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:.82rem;outline:none}
+.dh-input:focus{border-color:rgba(0,255,157,0.4)}
+.dh-select{width:100%;padding:9px 28px 9px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:.82rem;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,0.3)'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.dh-select option{background:#1a1b2e;color:#fff}
+.dh-listbox{width:100%;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:10px;color:#fff;font-size:.82rem;overflow:hidden;min-height:120px}
+.dh-listbox option{padding:6px 8px;background:#1a1b2e;color:#fff}
+.dh-listbox-item{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.03);cursor:pointer;font-size:.78rem;transition:all .15s;display:flex;align-items:center;gap:8px}
+.dh-listbox-item:hover{background:rgba(255,255,255,0.05)}
+.dh-listbox-item.active{background:rgba(0,255,157,0.08);border-color:rgba(0,255,157,0.1)}
+.dh-listbox-item.cursor{background:rgba(255,255,255,0.03)}
+.dh-btn{padding:10px 24px;border-radius:10px;font-size:.85rem;font-weight:700;border:none;cursor:pointer;transition:all .2s}
+.dh-btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+.dh-btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px rgba(102,126,234,0.35)}
+.dh-btn-go{background:linear-gradient(135deg,#00ff9d,#00cc7a);color:#0a1929}
+.dh-btn-go:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,255,157,0.25)}
+.dh-platform-pick{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .2s;user-select:none}
+.dh-platform-pick.on{background:rgba(0,255,157,0.1);border-color:rgba(0,255,157,0.3);color:#00ff9d}
+.dh-platform-pick:not(.on){background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.45);border-color:rgba(255,255,255,0.06)}
+.dh-platform-pick:not(.on):hover{color:#fff;border-color:rgba(255,255,255,0.15)}
+.dh-preview{background:rgba(255,255,255,0.015);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:16px}
+.dh-preview:hover{border-color:rgba(255,255,255,0.08)}
+.dh-preview textarea{width:100%;background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:rgba(255,255,255,0.7);font-size:.78rem;line-height:1.5;padding:10px;resize:vertical;outline:none;font-family:inherit}
+.dh-preview textarea:focus{border-color:rgba(102,126,234,0.4)}
+.dh-post-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.015);border:1px solid rgba(255,255,255,0.04);border-radius:10px}
+.dh-post-row:hover{border-color:rgba(255,255,255,0.08)}
+.dh-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.dh-table th{text-align:left;padding:10px 20px;font-size:.65rem;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase}
+.dh-table td{padding:10px 20px}
+.dh-table tr{border-bottom:1px solid rgba(255,255,255,0.02)}
+.dh-table thead tr{border-bottom:1px solid rgba(255,255,255,0.05)}
